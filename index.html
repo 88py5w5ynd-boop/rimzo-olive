@@ -209,7 +209,7 @@ footer a{display:block;line-height:44px;padding:0 2px}
     <p class="lede">اكتب الاسم والموبايل والعدد والوقت. بنأكد على واتساب في أقل من 10 دقايق.</p>
     <form id="res">
       <div class="field"><label for="n">الاسم</label><input id="n" required autocomplete="name" placeholder="اسمك"></div>
-      <div class="field"><label for="p">الموبايل</label><input id="p" type="tel" required inputmode="tel" autocomplete="tel" pattern="[0-9+ ()-]{8,16}" placeholder="01xxxxxxxxx"></div>
+      <div class="field"><label for="p">الموبايل</label><input id="p" type="tel" required inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx"></div>
       <div class="two">
         <div class="field"><label for="g">عدد الأفراد</label>
           <select id="g">
@@ -273,6 +273,9 @@ footer a{display:block;line-height:44px;padding:0 2px}
   f.addEventListener('submit',function(e){
     e.preventDefault();
     var v=function(id){var el=document.getElementById(id);return el?el.value.trim():''};
+    var pe=document.getElementById('p');
+    if(pe){pe.addEventListener('input',function(){pe.setCustomValidity('')});
+      if(pe.value.replace(/\D/g,'').length<8){pe.setCustomValidity('اكتب رقم موبايل صحيح');pe.reportValidity();return;}}
     var msg='حجز ترابيزة في OLIVE\n'+
       'الاسم: '+v('n')+'\n'+
       'الموبايل: '+v('p')+'\n'+
