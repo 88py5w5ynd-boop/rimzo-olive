@@ -7,10 +7,15 @@
 <meta name="description" content="مطبخ متوسطي على كورنيش الإسكندرية. سمك طازة بيتشوي على الفحم كل يوم. منيو وأسعار وحجز ترابيزة في خطوة واحدة.">
 <meta name="theme-color" content="#FBF6EC">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%233B4A2C'/%3E%3Ctext x='16' y='22' font-size='15' text-anchor='middle' fill='%23FBF6EC' font-family='sans-serif'%3EO%3C/text%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@500;600;700&family=Almarai:wght@400;700&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/elmessiri-ar.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/almarai-400-ar.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+@font-face{font-family:'Almarai';font-style:normal;font-weight:400;font-display:swap;src:url('fonts/almarai-400-ar.woff2') format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:'Almarai';font-style:normal;font-weight:400;font-display:swap;src:url('fonts/almarai-400-lat.woff2') format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:'Almarai';font-style:normal;font-weight:700;font-display:swap;src:url('fonts/almarai-700-ar.woff2') format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:'Almarai';font-style:normal;font-weight:700;font-display:swap;src:url('fonts/almarai-700-lat.woff2') format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:'El Messiri';font-style:normal;font-weight:400 700;font-display:swap;src:url('fonts/elmessiri-ar.woff2') format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:'El Messiri';font-style:normal;font-weight:400 700;font-display:swap;src:url('fonts/elmessiri-lat.woff2') format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122,U+2212}
 :root{
   --cream:#FBF6EC; --card:#FFFDF8; --ink:#1C2318; --muted:#636B57; --line:#E3DAC6;
   --olive:#3B4A2C; --terra:#A6512F;
@@ -109,6 +114,23 @@ footer a{display:block;line-height:44px;padding:0 2px}
 .demo{font-size:12px;color:#8A8570;margin-top:18px;line-height:1.6}
 @media(min-width:720px){.idea{grid-template-columns:1fr 1fr;align-items:start}.visit{grid-template-columns:1fr 1fr;align-items:start}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+@media(max-width:719px){
+.dish p{font-size:16px;line-height:1.7}
+.dish-h b{font-size:17px}
+.points p{font-size:16px;line-height:1.75}
+.hours div{font-size:16px}
+.visit dd{font-size:16px}
+.mnote{font-size:15px}
+.form-note{font-size:14.5px}
+.mgroup .sub{font-size:14px}
+.eyebrow{font-size:13px}
+.facts span{font-size:12.5px}
+footer{font-size:14.5px}
+footer a{font-size:15px}
+.demo{font-size:13px}
+.field label{font-size:14px}
+}
 </style>
 </head>
 <body>
@@ -187,7 +209,7 @@ footer a{display:block;line-height:44px;padding:0 2px}
     <h2>مفيش حاجة مخبّية في الطبق</h2>
     <p class="lede">الطماطم بتبان، والليمون بيبان، والسمك بيبان لو مش طازة. عشان كده بننزل السوق الصبح، وبنشتري بإيدينا.</p>
     <div class="idea">
-      <div class="ph"><img decoding="async" src="oven.webp" alt="فرن الطوب" width="1200" height="753"></div>
+      <div class="ph"><img loading="lazy" decoding="async" src="oven.webp" alt="فرن الطوب" width="1200" height="753"></div>
       <div class="points">
         <article><h3>السوق كل يوم</h3><p>بنشتري الصبح كل يوم. والمنيو بيتجدد كل أسبوعين على اللي السوق جايبه — اللي مش موجود مايتكتبش.</p></article>
         <article><h3>فرن طوب</h3><p>بيولّع قبل ما نفتح بساعتين. العجين بيقعد 18 ساعة قبل ما يدخل الفرن.</p></article>
@@ -195,9 +217,9 @@ footer a{display:block;line-height:44px;padding:0 2px}
       </div>
     </div>
     <div class="gallery">
-      <img decoding="async" class="wide" src="room.webp" alt="صالة المطعم" width="500" height="375">
-      <img decoding="async" src="mezze.webp" alt="مقبلات على الترابيزة" width="500" height="333">
-      <img decoding="async" src="plate.webp" alt="طبق أخطبوط مشوي" width="500" height="500">
+      <img loading="lazy" decoding="async" class="wide" src="room.webp" alt="صالة المطعم" width="500" height="375">
+      <img loading="lazy" decoding="async" src="mezze.webp" alt="مقبلات على الترابيزة" width="500" height="333">
+      <img loading="lazy" decoding="async" src="plate.webp" alt="طبق أخطبوط مشوي" width="500" height="500">
     </div>
   </div>
 </section>
@@ -248,7 +270,7 @@ footer a{display:block;line-height:44px;padding:0 2px}
         <div><dt>الحجز</dt><dd><a href="tel:+201000000000" dir="ltr">0100 000 0000</a></dd></div>
         <div><dt>إنستجرام</dt><dd><a href="https://instagram.com/olive.alex" target="_blank" rel="noopener" dir="ltr">@olive.alex</a> ↗</dd></div>
       </dl>
-      <div class="ph"><img decoding="async" src="hero.webp" alt="سمك على الفحم" width="1024" height="684"></div>
+      <div class="ph"><img loading="lazy" decoding="async" src="hero.webp" alt="سمك على الفحم" width="1024" height="684"></div>
     </div>
   </div>
 </section>
