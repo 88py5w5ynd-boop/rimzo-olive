@@ -491,6 +491,15 @@
     mountStay();
     mountInquiry();
     mountReserve();
+    /* شبكة أمان: أي حاجة في الشاشة تبان حتى لو الأنيميشن ما اشتغلتش */
+    function forceVisible() {
+      Array.prototype.forEach.call(document.querySelectorAll('.reveal:not(.in)'), function (el) {
+        var r = el.getBoundingClientRect();
+        if (r.top < window.innerHeight && r.bottom > 0) el.classList.add('in');
+      });
+    }
+    setTimeout(forceVisible, 1600);
+    window.addEventListener('hashchange', function () { setTimeout(forceVisible, 260); });
     document.documentElement.classList.add('js-ready');
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', apply);
