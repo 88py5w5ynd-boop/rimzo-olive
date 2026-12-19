@@ -936,7 +936,7 @@ window.ADMIN_CFG = {
       html += '<div class="card"><h3 class="h3">' + esc(g) + '</h3>';
       ks.forEach(function (k) {
         var v = texts[k] || '';
-        var long = v.length > 60;
+        var long = v.length > 60 || v.indexOf('\n') > -1;
         html += '<div class="field"><label for="tx_' + k.replace(/\./g, '_') + '">' + esc((labels[k] && labels[k].l) || k) + '</label>' +
           (long ? '<textarea id="tx_' + k.replace(/\./g, '_') + '" rows="2" data-k="' + esc(k) + '">' + esc(v) + '</textarea>'
                 : '<input id="tx_' + k.replace(/\./g, '_') + '" type="text" data-k="' + esc(k) + '" value="' + esc(v) + '">') + '</div>';
