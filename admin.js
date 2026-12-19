@@ -917,6 +917,7 @@ window.ADMIN_CFG = {
   }
 
   /* ---------- texts ---------- */
+  var GROUP_AR = { 'meta': 'عنوان الصفحة ووصفها', 'top': 'أعلى الصفحة والفوتر', 'header-hdr': 'الهيدر والقائمة', 'footer-foot': 'الفوتر' };
   function viewTexts() {
     var texts = D.texts || {};
     var labels = CFG.textLabels || {};
@@ -924,6 +925,7 @@ window.ADMIN_CFG = {
     var groups = {};
     keys.forEach(function (k) {
       var g = (labels[k] && labels[k].g) || 'نصوص الصفحة';
+      g = GROUP_AR[g] || (g.indexOf('section-') === 0 ? 'قسم: ' + g.slice(8) : (g === 'top' ? 'أعلى الصفحة والفوتر' : g));
       (groups[g] = groups[g] || []).push(k);
     });
     var html = '<div class="bar"><input class="search" id="tq" type="search" placeholder="دوّر على نص…" value="' + esc(tmp.tq || '') + '"><span class="muted">' + keys.length + ' نص</span></div>';
@@ -959,7 +961,8 @@ window.ADMIN_CFG = {
     html += keys.map(function (k) {
       return '<div class="imgcard"><img src="' + esc(imgs[k]) + '" alt=""><div class="imgcard-b"><span class="muted">' + esc(k) + '</span>' +
         '<label class="btn btn--sm btn--ghost">ارفع<input type="file" accept="image/*" data-up="' + esc(k) + '" hidden></label>' +
-        '<input type="text" dir="ltr" placeholder="لينك صورة" value="' + esc(/^https?:/.test(imgs[k]) ? imgs[k] : '') + '" data-url="' + esc(k) + '"></div></div>';
+        '<input type="text" dir="ltr" placeholder="لينك صورة" value="' + esc(/^https?:/.test(imgs[k]) ? imgs[k] : '') + '" data-url="' + esc(k) + '">' +
+        '<button class="btn btn--sm" type="button" data-saveurl="' + esc(k) + '">حفظ</button></div></div>';
     }).join('');
     $('#view').innerHTML = html;
     $$('[data-up]').forEach(function (inp) {
@@ -971,10 +974,13 @@ window.ADMIN_CFG = {
         }).catch(function (e) { status('الرفع فشل: ' + e.message, true); });
       };
     });
-    $$('[data-url]').forEach(function (inp) {
-      inp.onchange = function () {
-        if (!inp.value.trim()) return;
-        D.images[inp.getAttribute('data-url')] = inp.value.trim(); persist(true); viewImages(); toast('اتحفظ');
+    $$('[data-saveurl]').forEach(function (b) {
+      b.onclick = function () {
+        var k = b.getAttribute('data-saveurl');
+        var inp = document.querySelector('[data-url="' + k + '"]');
+        var v = inp && inp.value.trim();
+        if (!v) { toast('حط لينك الصورة الأول', true); return; }
+        D.images[k] = v; persist(true); viewImages(); toast('اتحفظ');
       };
     });
   }
