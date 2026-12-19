@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   var SITE = 'olive';
-  var KEY = 'olive.data.v1';
+  var KEY = 'olive.data.v2';
   var SUPA = 'https://synmqwwtpxarffkrhpkz.supabase.co';
   var ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InN5bm1xd3d0cHhhcmZma3JocGt6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc1OTgzNzgsImV4cCI6MjExMzE3NDM3OH0.g0cvCsb8FfA7zJPsgdCg65FKiLKEyB9eb1SM6FUKVHQ';
   var BUCKET = 'product-images';
