@@ -62,7 +62,6 @@ window.SITE_CFG = {
 
     /* عنوان الصفحة والوصف */
     if (d.meta) {
-      if (d.meta.title) document.title = d.meta.title;
       var md = document.querySelector('meta[name="description"]');
       if (md && d.meta.description) md.setAttribute('content', d.meta.description);
     }
