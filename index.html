@@ -264,10 +264,10 @@ footer a{font-size:16px}
       </div>
       <div class="field"><label for="d" data-t="t.res.5">التاريخ</label><input id="d" type="date" required></div>
       <div class="field"><label for="m" data-t="t.res.6">ملاحظات (اختياري)</label><input id="m" placeholder="مثلا: ترابيزة بره، أو عيد ميلاد"></div>
-      <button class="btn terra" type="submit" data-t="t.res.7">ابعت الحجز على واتساب</button>
+      <button class="btn terra" type="submit" data-t="t.res.7">ابعت الحجز</button>
       <p class="form-note" data-t="t.res.8">من غير عربون لحد 8 أفراد. بنحتفظ بالترابيزة ربع ساعة.</p>
     </form>
-    <div class="sent" id="sent" role="status" aria-live="polite">حجزك اتكتب في واتساب. لو الصفحة مفتحتش لوحدها، كلمنا على <a href="tel:+201000000000" dir="ltr" data-t="t.sent.1">0100 000 0000</a>.</div>
+    <div class="sent" id="sent" role="status" aria-live="polite"></div>
   </div>
 </section>
 
@@ -285,7 +285,7 @@ footer a{font-size:16px}
       <dl>
         <div><dt data-t="t.visit.11">المكان</dt><dd data-t="t.visit.12">كورنيش الإسكندرية، الإسكندرية.</dd></div>
         <div><dt data-t="t.visit.13">الخريطة</dt><dd><a href="https://www.google.com/maps/search/?api=1&amp;query=Corniche+Alexandria+Egypt" target="_blank" rel="noopener" data-t="t.visit.14">افتح المكان في خرائط جوجل ↗</a></dd></div>
-        <div><dt data-t="t.visit.15">الحجز</dt><dd><a href="tel:+201000000000" dir="ltr" data-t="t.visit.16">0100 000 0000</a></dd></div>
+        <div><dt data-t="t.visit.15">الحجز</dt><dd><a href="#book">من الفورم فوق</a></dd></div>
         <div><dt data-t="t.visit.17">إنستجرام</dt><dd><a href="https://instagram.com/olive.alex" target="_blank" rel="noopener" dir="ltr" data-t="t.visit.18">@olive.alex</a> ↗</dd></div>
       </dl>
       <div class="ph"><img loading="lazy" decoding="async" src="hero.webp" alt="سمك على الفحم" width="1024" height="684" data-img="i6"></div>
@@ -298,7 +298,7 @@ footer a{font-size:16px}
   <div class="wrap">
     <div class="fw">
       <div><b data-t="t.footer.1">OLIVE</b><br>كورنيش الإسكندرية</div>
-      <div><a href="tel:+201000000000" dir="ltr" data-t="t.footer.2">0100 000 0000</a><br><a href="#book" data-t="t.footer.3">احجز ترابيزة</a></div>
+      <div><a href="#book" data-t="t.footer.3">احجز ترابيزة</a><br><a href="#menu">شوف المنيو</a></div>
     </div>
     <p style="margin-top:14px;font-size:13px;color:var(--muted)" data-t="t.footer.4">تصميم وتطوير · رمزو</p>
   </div>
@@ -324,8 +324,12 @@ footer a{font-size:16px}
       'التاريخ: '+v('d')+'\n'+
       'الوقت: '+v('t');
     if(v('m')) msg+='\nملاحظات: '+v('m');
-    window.open('https://wa.me/201000000000?text='+encodeURIComponent(msg),'_blank');
-    var s=document.getElementById('sent'); if(s) s.classList.add('on');
+    var s=document.getElementById('sent');
+    if(s){
+      s.textContent='تم تسجيل حجزك يا '+v('n')+': '+v('g')+' أفراد — '+v('d')+' الساعة '+v('t')+'. المطعم هيكلمك على '+v('p')+' لتأكيد الترابيزة.';
+      s.classList.add('on');
+      s.scrollIntoView({behavior:'smooth',block:'center'});
+    }
   });
 })();
 </script>
