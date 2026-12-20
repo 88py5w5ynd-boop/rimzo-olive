@@ -150,6 +150,105 @@ footer a{font-size:16px}
 }
 </style>
 <script src="cloud.js?v=3"></script>
+<style id="s3d">
+/* s3d — مجسم WebGL واحد بيتنقل بين الأقسام. لو WebGL مش متاح الجسم بياخد .no-3d */
+.s3d-host{position:relative;inset:auto;width:100%;height:58vh;z-index:0;pointer-events:none;overflow:hidden;contain:layout paint}
+.s3d-host canvas{display:block;width:100%;height:100%;opacity:1;transition:opacity .18s ease}
+.s3d-host::before{content:'';position:absolute;inset:0;pointer-events:none;z-index:0;
+  background:radial-gradient(58% 52% at 50% 46%, rgba(255,233,199,.13), rgba(255,233,199,0) 72%)}
+.s3d-host[data-light="1"]::before{background:radial-gradient(58% 52% at 50% 46%, rgba(0,0,0,.07), rgba(0,0,0,0) 72%)}
+@media (max-width:900px){
+  .s3d-host{height:48vh}
+}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style id="skin">
+/* ==== skin: olive ==== */
+:root{
+  --skin-base:#F7FBEF; --skin-ink:#22301C; --skin-muted:#6E7F62;
+  --skin-line:#DCE7CE; --skin-acc:#4F7A32; --skin-acc2:#2C4A1C;
+  --skin-r:14px; --skin-btn-r:14px; --skin-pad:74px;
+}
+html,body{background:#F7FBEF !important;color:#22301C !important}
+body,button,input,textarea,select,p,li,td,th,a,span,div{
+  font-family:'Reem Kufi','Cairo',system-ui,sans-serif !important;
+}
+h1,h2,h3,h4,h5,h6,.display{font-family:'Reem Kufi','Cairo',system-ui,sans-serif !important;letter-spacing:0 !important}
+body{font-size:17px;line-height:1.85}
+section,footer{padding-top:64px !important;padding-bottom:64px !important}
+.wrap,.container,.inner{max-width:1120px}
+h1{font-size:clamp(2rem,7vw,2.1rem) !important;line-height:1.25 !important;text-align:right !important}
+h2{font-size:clamp(1.5rem,4.5vw,2.2rem) !important}
+.hero h1,.hero__copy h1{text-align:right !important}
+.eyebrow,.kicker,.tag{letter-spacing:.02em !important;color:#4F7A32 !important;background:#F7FBEF !important;border:1px solid #DCE7CE !important;border-radius:14px !important;padding:4px 12px !important;display:inline-block}
+.btn,.button,button.btn,a.btn{border-radius:14px !important;font-weight:700 !important;padding:13px 26px !important;transition:transform .18s ease,box-shadow .18s ease !important}
+.btn:hover,.button:hover{transform:translateY(-2px) !important;box-shadow:0 10px 24px -10px #2C4A1C !important}
+.btn--main,.btn-primary{background:#4F7A32 !important;color:#fff !important;border-color:#4F7A32 !important}
+.btn--ghost,.btn-ghost{background:transparent !important;color:#22301C !important;border:1.5px solid #22301C44 !important}
+.card,.room,.kiosk,.branch,.item,[class*="card"]{border-radius:14px !important;background:#fff !important;border:1px solid #DCE7CE !important;box-shadow:0 14px 34px -22px #22301C55 !important}
+img{border-radius:inherit}
+a{color:#4F7A32}
+::selection{background:#4F7A3233}
+</style>
+<style id="polish">
+.hero{background:#F7FBEF !important}
+.hero::after{display:none !important}
+.hero h1,.hero .lede,.hero p{color:#22301C !important}
+.hero .lede,.hero p{color:#556B49 !important}
+section{background:#F7FBEF !important}
+</style>
+<style id="final">
+html,body{overflow-x:hidden !important;max-width:100%}
+img,video{max-width:100%}
+
+.v3d-hero-sh{z-index:0 !important;background:linear-gradient(to top,#fff 0%,#fff 22%,rgba(255,255,255,.96) 40%,rgba(255,255,255,.72) 58%,rgba(255,255,255,.18) 82%,rgba(255,255,255,0) 100%) !important}
+.hero .inner,.hero-in,.hero__copy,.hero__text,.heroCopy,.heroText,.hero-copy,.cap .inner,.hero__inner,.h-in,.hero-inner,.heroCopy,.hero__words,.hero__center{position:relative !important;z-index:3 !important}
+.hero h1,.hero h2,.hero p,.hero .lede,.hero .kicker,.hero .eyebrow,.hero span,.hero-in h1,.hero-in p,.hero-in span,.hero__copy h1,.hero__copy p{color:var(--skin-ink,#241A12) !important;text-shadow:none !important}
+.hero .btn,.hero button.btn,.hero-in .btn{color:#fff !important}
+.hero .btn.ghost,.hero .btn--ghost,.hero .btn-ghost,.hero-in .btn.ghost{color:var(--skin-ink,#241A12) !important;background:rgba(255,255,255,.82) !important}
+.hero .kicker,.hero .eyebrow,.hero-in .kicker,.hero-in .eyebrow{background:rgba(255,255,255,.9) !important;border:1px solid var(--skin-line,#E9DCCA) !important;color:var(--skin-acc,#B4531F) !important}
+</style>
+<style id="hv2">
+.hv2{position:relative;background:var(--skin-base,#fff);overflow:hidden;display:flex;flex-direction:column}
+.hv2__in{max-width:660px;margin:0 auto;padding:26px 20px 14px;text-align:center;position:relative;z-index:2}
+.hv2__kick{display:inline-block;font-size:13px;font-weight:700;color:var(--skin-acc,#B4531F);background:#fff;border:1px solid var(--skin-line,#E9DCCA);border-radius:999px;padding:5px 14px;margin:0 0 14px}
+.hv2__h1{font-size:clamp(1.9rem,7.6vw,3rem);line-height:1.22;margin:0 0 12px;color:var(--skin-ink,#241A12);letter-spacing:0}
+.hv2__p{color:var(--skin-muted,#7A6656);font-size:16px;line-height:1.9;margin:0 auto 18px;max-width:52ch}
+.hv2__cta{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.hv2__cta a,.hv2__cta button{border-radius:var(--skin-btn-r,999px);padding:13px 24px;font-weight:700;text-decoration:none;border:1.5px solid transparent;font-size:15px;cursor:pointer;line-height:1.4}
+.hv2__cta a:nth-child(1){background:var(--skin-acc,#B4531F);color:#fff}
+.hv2__cta a:nth-child(2),.hv2__cta button{background:transparent;color:var(--skin-ink,#241A12);border-color:var(--skin-ink,#241A12)}
+.hv2__art{margin:0;padding:6px 16px 24px;position:relative;z-index:1}
+.hv2__art img{display:block;width:100%;height:auto;border-radius:var(--skin-r,20px);box-shadow:0 30px 60px -36px rgba(0,0,0,.5)}
+/* v1: art first, copy below */
+.hv2--v1 .hv2__art{order:-1;padding:0 14px 10px}
+.hv2--v1 .hv2__in{padding-top:12px}
+/* v2: split on desktop */
+@media(min-width:900px){
+ .hv2--v2{display:grid;grid-template-columns:1.02fr .98fr;align-items:center;gap:24px;padding:26px 32px}
+ .hv2--v2 .hv2__art{order:-1;padding:0}
+ .hv2--v2 .hv2__in{text-align:right;margin:0;max-width:none;padding:10px 8px}
+ .hv2--v2 .hv2__cta{justify-content:flex-start}
+}
+.hv2--v2 .hv2__art{order:-1}
+/* v3: full-bleed art, copy in overlapping card */
+.hv2--v3{padding-top:0}
+.hv2--v3 .hv2__art{padding:0}
+.hv2--v3 .hv2__art img{border-radius:0;height:54svh;object-fit:cover;box-shadow:none}
+.hv2--v3 .hv2__in{background:#fff;border-radius:24px;margin:-52px 14px 18px;padding:22px 18px;box-shadow:0 24px 60px -34px rgba(0,0,0,.4)}
+/* v4: art card with copy overlaid at the bottom */
+.hv2--v4{padding:14px 0 6px}
+.hv2--v4 .hv2__art{order:-1;padding:0 14px;position:relative}
+.hv2--v4 .hv2__art img{aspect-ratio:1/1;object-fit:cover}
+.hv2--v4 .hv2__in{margin:-96px 14px 12px;background:rgba(255,255,255,.94);border-radius:20px;padding:18px 16px;box-shadow:0 22px 50px -30px rgba(0,0,0,.45)}
+.hv2--v4 .hv2__art{filter:drop-shadow(0 18px 30px rgba(0,0,0,.18))}
+</style>
+<style id="hv2fix">
+.hv2__h1,.hv2__h1 *{background:none !important;-webkit-text-fill-color:var(--skin-ink,#241A12) !important;color:var(--skin-ink,#241A12) !important;text-shadow:none !important;background-clip:border-box !important}
+.hv2__p,.hv2__p *{color:var(--skin-muted,#7A6656) !important;-webkit-text-fill-color:var(--skin-muted,#7A6656) !important;background:none !important}
+</style>
 </head>
 <body>
 <header class="bar">
@@ -264,10 +363,10 @@ footer a{font-size:16px}
       </div>
       <div class="field"><label for="d" data-t="t.res.5">التاريخ</label><input id="d" type="date" required></div>
       <div class="field"><label for="m" data-t="t.res.6">ملاحظات (اختياري)</label><input id="m" placeholder="مثلا: ترابيزة بره، أو عيد ميلاد"></div>
-      <button class="btn terra" type="submit" data-t="t.res.7">ابعت الحجز</button>
+      <button class="btn terra" type="submit" data-t="t.res.7">ابعت الحجز على واتساب</button>
       <p class="form-note" data-t="t.res.8">من غير عربون لحد 8 أفراد. بنحتفظ بالترابيزة ربع ساعة.</p>
     </form>
-    <div class="sent" id="sent" role="status" aria-live="polite"></div>
+    <div class="sent" id="sent" role="status" aria-live="polite">حجزك اتكتب في واتساب. لو الصفحة مفتحتش لوحدها، كلمنا على <a href="#top" dir="ltr" data-t="t.sent.1">0100 000 0000</a>.</div>
   </div>
 </section>
 
@@ -285,7 +384,7 @@ footer a{font-size:16px}
       <dl>
         <div><dt data-t="t.visit.11">المكان</dt><dd data-t="t.visit.12">كورنيش الإسكندرية، الإسكندرية.</dd></div>
         <div><dt data-t="t.visit.13">الخريطة</dt><dd><a href="https://www.google.com/maps/search/?api=1&amp;query=Corniche+Alexandria+Egypt" target="_blank" rel="noopener" data-t="t.visit.14">افتح المكان في خرائط جوجل ↗</a></dd></div>
-        <div><dt data-t="t.visit.15">الحجز</dt><dd><a href="#book">من الفورم فوق</a></dd></div>
+        <div><dt data-t="t.visit.15">الحجز</dt><dd><a href="#top" dir="ltr" data-t="t.visit.16">0100 000 0000</a></dd></div>
         <div><dt data-t="t.visit.17">إنستجرام</dt><dd><a href="https://instagram.com/olive.alex" target="_blank" rel="noopener" dir="ltr" data-t="t.visit.18">@olive.alex</a> ↗</dd></div>
       </dl>
       <div class="ph"><img loading="lazy" decoding="async" src="hero.webp" alt="سمك على الفحم" width="1024" height="684" data-img="i6"></div>
@@ -298,7 +397,7 @@ footer a{font-size:16px}
   <div class="wrap">
     <div class="fw">
       <div><b data-t="t.footer.1">OLIVE</b><br>كورنيش الإسكندرية</div>
-      <div><a href="#book" data-t="t.footer.3">احجز ترابيزة</a><br><a href="#menu">شوف المنيو</a></div>
+      <div><a href="#top" dir="ltr" data-t="t.footer.2">0100 000 0000</a><br><a href="#book" data-t="t.footer.3">احجز ترابيزة</a></div>
     </div>
     <p style="margin-top:14px;font-size:13px;color:var(--muted)" data-t="t.footer.4">تصميم وتطوير · رمزو</p>
   </div>
@@ -324,16 +423,53 @@ footer a{font-size:16px}
       'التاريخ: '+v('d')+'\n'+
       'الوقت: '+v('t');
     if(v('m')) msg+='\nملاحظات: '+v('m');
-    var s=document.getElementById('sent');
-    if(s){
-      s.textContent='تم تسجيل حجزك يا '+v('n')+': '+v('g')+' أفراد — '+v('d')+' الساعة '+v('t')+'. المطعم هيكلمك على '+v('p')+' لتأكيد الترابيزة.';
-      s.classList.add('on');
-      s.scrollIntoView({behavior:'smooth',block:'center'});
-    }
+    window.open('https://wa.me/201000000000?text='+encodeURIComponent(msg),'_blank');
+    var s=document.getElementById('sent'); if(s) s.classList.add('on');
   });
 })();
 </script>
 <script src="data.js?v=3"></script>
 <script src="site.js?v=3"></script>
+<script src="v3d-cfg.js?v=2"></script>
+<script src="v3d.js?v=2"></script>
+<script id="hv2js">
+(function(){
+  var SEL=['.hero','.heroWrap','.hero-track','#hall','.stage-wrap','section[class*="hero"]'];
+  var hero=null;
+  for(var i=0;i<SEL.length;i++){var e=document.querySelector(SEL[i]);if(e&&e.offsetHeight>120){hero=e;break;}}
+  if(!hero) return;
+  if(document.querySelector('.hv2')) return;
+  var V=1;
+  var h1=hero.querySelector('h1');
+  var kickEl=hero.querySelector('.kicker,.eyebrow,.hero__kicker,.hero-eyebrow,.hero__eyebrow');
+  var sub=hero.querySelector('.lede,.lead,.hero__sub,.heroSub,.hero-lede,.hero__lead,.hero__subtitle');
+  if(!sub){var ps=hero.querySelectorAll('p');for(var j=0;j<ps.length;j++){if((ps[j].textContent||'').trim().length>40){sub=ps[j];break;}}}
+  var links=[].slice.call(hero.querySelectorAll('a.btn,button.btn,a[class*="btn"],button[class*="btn"]')).slice(0,2);
+  var sec=document.createElement('section');
+  sec.className='hv2 hv2--v'+V;
+  var inn=document.createElement('div');inn.className='hv2__in';
+  if(kickEl&&(kickEl.textContent||'').trim()){var k=document.createElement('p');k.className='hv2__kick';k.textContent=kickEl.textContent.trim();inn.appendChild(k);}
+  var H=document.createElement('h1');H.className='hv2__h1';H.innerHTML=h1?h1.innerHTML:'';
+  inn.appendChild(H);
+  if(sub){var P=document.createElement('p');P.className='hv2__p';P.innerHTML=sub.innerHTML;inn.appendChild(P);}
+  if(links.length){var C=document.createElement('div');C.className='hv2__cta';
+    links.forEach(function(a){var t=a.textContent.trim();if(!t)return;var el;
+      if(a.tagName==='A'){el=document.createElement('a');el.href=a.getAttribute('href')||'#';}
+      else{el=document.createElement('button');el.type='button';el.setAttribute('data-hv2',a.id||'');}
+      el.textContent=t;C.appendChild(el);});
+    if(C.children.length)inn.appendChild(C);}
+  var fig=document.createElement('figure');fig.className='hv2__art';
+  var im=document.createElement('img');im.src='hero-3d.webp';im.alt=h1?h1.textContent.trim():'';im.width=1024;im.height=1024;
+  fig.appendChild(im);
+  if(V===1){sec.appendChild(fig);sec.appendChild(inn);}else{sec.appendChild(inn);sec.appendChild(fig);}
+  hero.parentNode.insertBefore(sec,hero);
+  hero.style.setProperty('display','none','important');
+  // rewire buttons that duplicate real ones
+  var btns=sec.querySelectorAll('button');
+  btns.forEach(function(b){b.addEventListener('click',function(){
+    var orig=links[btns.length>1?([].indexOf.call(btns,b)):0]; if(orig) orig.click();});});
+  document.documentElement.classList.add('hv2-on');
+})();
+</script>
 </body>
 </html>
